@@ -40,10 +40,10 @@ const navClasses = ({ isActive }) => {
                 <NavLink to='/profile' className={navClasses}>Profile</NavLink>
                 <button
                  onClick={() => setDarkMode(!darkMode)}
-                className="rounded-md bg-orange-500 text-white font-semibold px-3 py-1 cursor-pointer"
+                className="whitespace-nowrap rounded-md bg-orange-500 text-white font-semibold px-2.5 py-1 cursor-pointer"
                 >
-               {darkMode ? 'Light mode' : 'Dark mode'}
-      </button>
+               {darkMode ? 'Light' : 'Dark'}
+               </button>
             </div>
         </div>
     </nav>
