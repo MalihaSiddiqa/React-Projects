@@ -1,0 +1,68 @@
+const games = [
+  {
+    id: 1,
+    name: 'Counter-Strike 2',
+    genre: 'Shooter',
+    image: 'https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg',
+    description: 'A team shooter where two teams of five take turns to attack and defend. Each round is short, and money from one round buys weapons for the next.',
+    website: 'https://www.counter-strike.net',
+  },
+  {
+    id: 2,
+    name: 'Dota 2',
+    genre: 'Strategy',
+    image: 'https://cdn.cloudflare.steamstatic.com/steam/apps/570/header.jpg',
+    description: 'Two teams of five heroes fight to destroy the other side\'s base. Every hero has its own skills, and no two matches play the same way.',
+    website: 'https://www.dota2.com',
+  },
+  {
+    id: 3,
+    name: 'Rocket League',
+    genre: 'Sports',
+    image: 'https://cdn.cloudflare.steamstatic.com/steam/apps/252950/header.jpg',
+    description: 'Football with rocket-powered cars. Drive, jump and fly to hit a giant ball into the other team\'s goal.',
+    website: 'https://www.rocketleague.com',
+  },
+  {
+    id: 4,
+    name: 'Stardew Valley',
+    genre: 'Simulation',
+    image: 'https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg',
+    description: 'Take over an old farm: grow crops, raise animals, go fishing and make friends with the people in town.',
+    website: 'https://www.stardewvalley.net',
+  },
+  {
+    id: 5,
+    name: 'Terraria',
+    genre: 'Sandbox',
+    image: 'https://cdn.cloudflare.steamstatic.com/steam/apps/105600/header.jpg',
+    description: 'Dig, build and explore a 2D world full of caves, monsters and bosses. Craft better tools as you go deeper.',
+    website: 'https://terraria.org',
+  },
+  {
+    id: 6,
+    name: 'Hollow Knight',
+    genre: 'Action',
+    image: 'https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg',
+    description: 'Explore a ruined underground kingdom of insects, fight tough enemies and find new abilities that open new paths.',
+    website: 'https://www.hollowknight.com',
+  },
+  {
+    id: 7,
+    name: 'Among Us',
+    genre: 'Party',
+    image: 'https://cdn.cloudflare.steamstatic.com/steam/apps/945360/header.jpg',
+    description: 'Crewmates fix a spaceship while one or more impostors secretly get in the way. Talk, vote and find out who is lying.',
+    website: 'https://www.innersloth.com/games/among-us',
+  },
+  {
+    id: 8,
+    name: 'Portal 2',
+    genre: 'Puzzle',
+    image: 'https://cdn.cloudflare.steamstatic.com/steam/apps/620/header.jpg',
+    description: 'Solve puzzles with a portal gun: shoot two connected portals on the walls and walk through one to come out of the other.',
+    website: 'https://www.thinkwithportals.com',
+  },
+]
+
+export default games
