@@ -62,7 +62,7 @@ const App = () => {
           <p className='text-gray-500'>{resultText}</p>
           <button type='button'
            onClick={handleCopy}
-           className='absolute top-3 right-3 p-2 rounded-full text-gray-600 opacity-0 transition-opacity duration-200 group-hover:opacity-100 hover:bg-orange-100 cursor-pointer'
+           className='absolute top-3 right-3 p-2 rounded-full text-gray-600 md-opacity-0 lg-opacity-0 transition-opacity duration-200 group-hover:opacity-100 hover:bg-orange-100 cursor-pointer'
           >
            <Copy size={18}/>
           </button>
