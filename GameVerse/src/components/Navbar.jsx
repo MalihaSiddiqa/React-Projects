@@ -22,31 +22,32 @@ const navClasses = ({ isActive }) => {
 }
   return (
     <nav className='border-b border-gray-200 dark:bg-slate-950 dark:text-white dark:border-slate-800'>
-        <div className='mx-auto flex max-w-6xl items-center justify-between gap-4 p-4'>
-            <Link to='/' className='text-xl font-bold'>
-                Game<span className='text-orange-500'>Verse</span>
-            </Link>
+  <div className='mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 p-3 sm:flex-nowrap sm:gap-4 sm:p-4'>
+    <Link to='/' className='text-lg font-bold sm:text-xl'>
+      Game<span className='text-orange-500'>Verse</span>
+    </Link>
 
-            <div className='flex gap-6'>
-                <NavLink to='/' className={navClasses}>Home</NavLink>
-                <NavLink to='/favorites' className={navClasses}>
-                Favorites
-                 {favoriteCount > 0 && (
-                    <span className='absolute -top-2 -right-3 flex h-5 w-5 items-center justify-center rounded-full bg-orange-500 text-[10px] font-bold text-white'>
-                       {favoriteCount}
-                    </span>
-                 )}
-                </NavLink>
-                <NavLink to='/profile' className={navClasses}>Profile</NavLink>
-                <button
-                 onClick={() => setDarkMode(!darkMode)}
-                className="whitespace-nowrap rounded-md bg-orange-500 text-white font-semibold px-2.5 py-1 cursor-pointer"
-                >
-               {darkMode ? 'Light' : 'Dark'}
-               </button>
-            </div>
-        </div>
-    </nav>
+    <div className='flex items-center gap-3 text-sm sm:gap-6 sm:text-base'>
+      <NavLink to='/' className={navClasses}>Home</NavLink>
+      <NavLink to='/favorites' className={navClasses}>
+        Favorites
+        {favoriteCount > 0 && (
+          <span className='absolute -top-2 -right-3 flex h-5 w-5 items-center justify-center rounded-full bg-orange-500 text-[10px] font-bold text-white'>
+            {favoriteCount}
+          </span>
+        )}
+      </NavLink>
+      <NavLink to='/profile' className={navClasses}>Profile</NavLink>
+      <button
+        onClick={() => setDarkMode(!darkMode)}
+        className='whitespace-nowrap rounded-md bg-orange-500 px-2.5 py-1 text-xs font-semibold text-white cursor-pointer sm:px-3 sm:text-sm'
+      >
+        {darkMode ? 'Light' : 'Dark'}
+        <span className='hidden sm:inline'> mode</span>
+      </button>
+    </div>
+  </div>
+</nav>
   )
 }
 
