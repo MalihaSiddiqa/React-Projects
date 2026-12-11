@@ -7,16 +7,13 @@ import Profile from "./pages/Profile"
 import GameDetails from "./pages/GameDetails"
 import NotFound from "./pages/NotFound"
 import games from './data/games'
+import useLocalStorage from "./hooks/useLocalStorage"
 
 
 const App = () => {
   const [search, setSearch] = useState('')
- const [favorites, setFavorites] = useState( () => JSON.parse(localStorage.getItem('favorites')) || [])
-
-  useEffect(() => {
-    localStorage.setItem('favorites', JSON.stringify(favorites))
-  }, [favorites])
-
+  const [favorites, setFavorites] = useLocalStorage('favorites',[])
+ 
   const filteredGames = games.filter(game => game.name.toLowerCase().includes(search.toLowerCase()))
 
   const toggleFavorites = (id) => {

@@ -2,6 +2,15 @@ import { Link, NavLink } from 'react-router-dom'
 import { useState, useEffect } from 'react';
 import useLocalStorage from '../hooks/useLocalStorage';
 
+
+
+const navClasses = ({ isActive }) => {
+    if (isActive)
+        return 'relative border-b-2 border-orange-500 text-orange-500 font-semibold pb-1'
+    else
+        return 'relative pb-1 font-semibold text-gray-600 hover:text-gray-900 dark:text-white dark:hover:text-slate-500'
+} 
+
 const Navbar = ({favoriteCount}) => {
     const [darkMode, setDarkMode] = useLocalStorage('theme',false)
 
@@ -14,12 +23,6 @@ const Navbar = ({favoriteCount}) => {
     }
   }, [darkMode]);
 
-const navClasses = ({ isActive }) => {
-    if (isActive)
-        return 'relative border-b-2 border-orange-500 text-orange-500 font-semibold pb-1'
-    else
-        return 'relative pb-1 font-semibold text-gray-600 hover:text-gray-900 dark:text-white dark:hover:text-slate-500'
-}
   return (
     <nav className='border-b border-gray-200 dark:bg-slate-950 dark:text-white dark:border-slate-800'>
   <div className='mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 p-3 sm:flex-nowrap sm:gap-4 sm:p-4'>
@@ -43,7 +46,6 @@ const navClasses = ({ isActive }) => {
         className='whitespace-nowrap rounded-md bg-orange-500 px-2.5 py-1 text-xs font-semibold text-white cursor-pointer sm:px-3 sm:text-sm'
       >
         {darkMode ? 'Light' : 'Dark'}
-        <span className='hidden sm:inline'> mode</span>
       </button>
     </div>
   </div>

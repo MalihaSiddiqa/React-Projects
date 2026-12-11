@@ -18,7 +18,7 @@ const useCurrency = (fromCurrency = 'usd') => {
         fetchApi(API)
             .then(res => {
                 setResponse(res.data[fromCurrency])
-                // console.log(res.data[fromCurrency])
+                console.log(res.data[fromCurrency])
             })
             .catch(err => {
                 console.log(err)

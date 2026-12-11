@@ -14,6 +14,7 @@ const App = () => {
   const [amount, setAmount] = useState(1)
   const [copied,setCopied]=useState(false)
   const rate = rates[toCurrency]
+  console.log(rate)
   const result = `${(amount*rate).toFixed(2)} ${toCurrency.toUpperCase()}`
   const resultText=`${amount}  ${fromCurrency.toUpperCase()} = ${result}`
 
@@ -26,7 +27,7 @@ const App = () => {
   return (
     <main className='min-h-screen flex items-center justify-around p-6'>
       <div className='w-full max-w-md rounded-lg border border-gray-200 shadow-md bg-white p-6'>
-        <h1 className='text-3xl font-bold font-gray-900'>Currency <span className='text-orange-400'>converter</span></h1>
+        <h1 className='text-3xl font-bold text-gray-900'>Currency <span className='text-orange-400'>converter</span></h1>
 
         <label className='mt-6 mb-4 block font-semibold text-gray-800'>
           Amount
@@ -55,14 +56,14 @@ const App = () => {
           </label>
         </div>
 
-        <div className='group relative bg-orange-50 p-3 mt-3 rounded '>
+        <div className='relative bg-orange-50 p-3 mt-3 rounded '>
           <h1 className='text-4xl font-bold text-orange-500'>
             {result}
           </h1>
           <p className='text-gray-500'>{resultText}</p>
           <button type='button'
            onClick={handleCopy}
-           className='absolute top-3 right-3 p-2 rounded-full text-gray-600 md-opacity-0 lg-opacity-0 transition-opacity duration-200 group-hover:opacity-100 hover:bg-orange-100 cursor-pointer'
+           className='absolute top-3 right-3 p-2 rounded-full text-gray-600 hover:bg-orange-100 cursor-pointer'
           >
            <Copy size={18}/>
           </button>

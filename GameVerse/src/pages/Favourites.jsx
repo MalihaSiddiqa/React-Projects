@@ -12,6 +12,7 @@ const Favorites = () => {
   const removeFavorites = (id) => {
     setFavorites(favorites.filter(favId => favId != id))
   }
+
   return (
     <main className='mx-auto max-w-6xl p-4 dark:bg-slate-950 dark:text-white dark:border-slate-800'>
       <h1 className='font-bold text-4xl mb-3'>Favorites</h1>
