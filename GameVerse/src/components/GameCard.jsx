@@ -1,15 +1,12 @@
 import { Link } from 'react-router-dom'
 import { Heart } from 'lucide-react'
+import { FavoritesContext } from '../context/FavoritesContext'
+import { useContext } from 'react'
 
-const GameCard = ({ game, toggleFavorites, isFavorite }) => {
-  
-    // if (isFavorite) {
-    //   setTimeout(()=>
-    //   alert('Removed from favourites'),2000)
-    // } else {
-    //   setTimeout(()=>
-    //   alert(`${game.name} added to favourites!`),2000)
-    // }
+const GameCard = ({ game}) => {
+  const {favorites,toggleFavorites}=useContext(FavoritesContext)
+
+  const isFavorite=favorites.includes(game.id)
     return(
     <div className='rounded-lg bg-white overflow-hidden dark:bg-slate-950 dark:text-white '>
       {/* implement fallback image as assignment, dont use || operator as it will fail */}

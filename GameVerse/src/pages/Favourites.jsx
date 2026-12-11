@@ -2,17 +2,11 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import GameCard from '../components/GameCard'
 import games from '../data/games.js'
-import useLocalStorage from '../hooks/useLocalStorage.js'
-
+import { useContext } from 'react'
+import { FavoritesContext } from '../context/FavoritesContext.js'
 const Favorites = () => {
-  const [favorites, setFavorites] = useLocalStorage('favorites' || [])
-
+  const [favorites,toggleFavorites]=useContext(FavoritesContext)
   const favoriteGames = games.filter(game => favorites.includes(game.id))
-
-  const removeFavorites = (id) => {
-    setFavorites(favorites.filter(favId => favId != id))
-  }
-
   return (
     <main className='mx-auto max-w-6xl p-4 dark:bg-slate-950 dark:text-white dark:border-slate-800'>
       <h1 className='font-bold text-4xl mb-3'>Favorites</h1>
@@ -27,7 +21,7 @@ const Favorites = () => {
             <div className='grid gap-4 lg:grid-cols-3'>
               {
                 favoriteGames.map(game => (
-                  <GameCard game={game} key={game.id} isFavorite={true} toggleFavorites={removeFavorites}/>
+                  <GameCard game={game} key={game.id} isFavorite={true} />
                 ))
               }
             </div>

@@ -2,8 +2,6 @@ import { Link, NavLink } from 'react-router-dom'
 import { useState, useEffect } from 'react';
 import useLocalStorage from '../hooks/useLocalStorage';
 
-
-
 const navClasses = ({ isActive }) => {
     if (isActive)
         return 'relative border-b-2 border-orange-500 text-orange-500 font-semibold pb-1'

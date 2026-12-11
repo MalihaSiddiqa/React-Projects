@@ -7,29 +7,16 @@ import Profile from "./pages/Profile"
 import GameDetails from "./pages/GameDetails"
 import NotFound from "./pages/NotFound"
 import games from './data/games'
-import useLocalStorage from "./hooks/useLocalStorage"
-
-
+import { useContext } from "react"
+import {FavoritesContext}  from "./context/FavoritesContext"
 const App = () => {
-  const [search, setSearch] = useState('')
-  const [favorites, setFavorites] = useLocalStorage('favorites',[])
- 
-  const filteredGames = games.filter(game => game.name.toLowerCase().includes(search.toLowerCase()))
-
-  const toggleFavorites = (id) => {
-    if (favorites.includes(id)) {
-      setFavorites(favorites.filter(favId => favId != id ))
-    } else {
-      setFavorites( [...favorites, id] )
-    }
-  }
-
-  const router = createBrowserRouter([
+    const {favorites,toggleFavorites}=useContext(FavoritesContext)
+    const router = createBrowserRouter([
   {
     path: '/',
-    element: <Layout favoriteLength={favorites.length}/>,
+    element: <Layout/>,
     children: [
-      { index: true, element: <Home search={search} setSearch={setSearch} filteredGames={filteredGames} favorites={favorites} toggleFavorites={toggleFavorites}/>},
+      { index: true, element: <Home search={search} setSearch={setSearch} filteredGames={filteredGames}/>},
       { path: 'favorites', element: <Favorites />},
       { path: 'profile', element: <Profile />},
       { path: 'games/:id', element: <GameDetails />},
