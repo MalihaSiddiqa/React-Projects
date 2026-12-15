@@ -8,11 +8,13 @@ const GameCard = ({ game}) => {
 
   const isFavorite=favorites.includes(game.id)
     return(
-    <div className='rounded-lg bg-white overflow-hidden dark:bg-slate-950 dark:text-white '>
+    <div className='rounded-lg bg-white boredr boredr-gray-100 overflow-hidden dark:border-slate-800 dark:bg-slate-950 dark:text-white '>
       {/* implement fallback image as assignment, dont use || operator as it will fail */}
         <img src={game.image} 
         onError={(e)=>{ e.currentTarget.src='/onErrorImg.jpg' } }
-        alt={game.name} className='w-full' />
+        alt={game.name} 
+        className='w-full' 
+        />
         <div className='p-6'>
             <h2 className='font-bold text-black dark:text-white '>{game.name}</h2>
             <p className='text-sm text-gray-500 dark:text-white '>{game.genre}</p>

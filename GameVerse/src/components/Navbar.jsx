@@ -1,5 +1,7 @@
 import { Link, NavLink } from 'react-router-dom'
 import { useState, useEffect } from 'react';
+import { useContext } from 'react';
+import { FavoritesContext } from '../context/FavoritesContext';
 import useLocalStorage from '../hooks/useLocalStorage';
 
 const navClasses = ({ isActive }) => {
@@ -9,8 +11,9 @@ const navClasses = ({ isActive }) => {
         return 'relative pb-1 font-semibold text-gray-600 hover:text-gray-900 dark:text-white dark:hover:text-slate-500'
 } 
 
-const Navbar = ({favoriteCount}) => {
-    const [darkMode, setDarkMode] = useLocalStorage('theme',false)
+const Navbar = () => {
+const {favorites}=useContext(FavoritesContext)
+const [darkMode, setDarkMode] = useLocalStorage('theme',false)
 
   useEffect(() => {
     const root = document.documentElement;
@@ -32,9 +35,9 @@ const Navbar = ({favoriteCount}) => {
       <NavLink to='/' className={navClasses}>Home</NavLink>
       <NavLink to='/favorites' className={navClasses}>
         Favorites
-        {favoriteCount > 0 && (
+        {favorites.length > 0 && (
           <span className='absolute -top-2 -right-3 flex h-5 w-5 items-center justify-center rounded-full bg-orange-500 text-[10px] font-bold text-white'>
-            {favoriteCount}
+            {favorites.length}
           </span>
         )}
       </NavLink>

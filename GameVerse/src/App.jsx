@@ -16,7 +16,7 @@ const App = () => {
     path: '/',
     element: <Layout/>,
     children: [
-      { index: true, element: <Home search={search} setSearch={setSearch} filteredGames={filteredGames}/>},
+      { index: true, element: <Home/>},
       { path: 'favorites', element: <Favorites />},
       { path: 'profile', element: <Profile />},
       { path: 'games/:id', element: <GameDetails />},

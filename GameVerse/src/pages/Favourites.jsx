@@ -4,8 +4,9 @@ import GameCard from '../components/GameCard'
 import games from '../data/games.js'
 import { useContext } from 'react'
 import { FavoritesContext } from '../context/FavoritesContext.js'
+
 const Favorites = () => {
-  const [favorites,toggleFavorites]=useContext(FavoritesContext)
+  const {favorites,toggleFavorites}=useContext(FavoritesContext)
   const favoriteGames = games.filter(game => favorites.includes(game.id))
   return (
     <main className='mx-auto max-w-6xl p-4 dark:bg-slate-950 dark:text-white dark:border-slate-800'>
@@ -21,7 +22,7 @@ const Favorites = () => {
             <div className='grid gap-4 lg:grid-cols-3'>
               {
                 favoriteGames.map(game => (
-                  <GameCard game={game} key={game.id} isFavorite={true} />
+                  <GameCard game={game} key={game.id} />
                 ))
               }
             </div>
