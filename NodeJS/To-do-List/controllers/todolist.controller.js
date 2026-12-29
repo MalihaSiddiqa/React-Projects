@@ -6,10 +6,10 @@ const db = './db/todolist.json'
 
 async function readTasks() {
     const data = await fs.readFile(db, 'utf-8')
-    const tasks = JSON.parse(data)
+    return JSON.parse(data)
 }
 
-async function saveTasks(){
+async function saveTasks(tasks){
     await fs.writeFile(db, JSON.stringify(tasks, null, 4))
 }
 export async function getAllTasks() {
